@@ -17,12 +17,15 @@
 2. 浏览器完整复测为 25 项通过、3 项按设备范围跳过、0 失败。
 3. 已确认 GitHub 账号 `K1Mjisoo` 登录，并创建公开仓库 [K1Mjisoo/67-chat](https://github.com/K1Mjisoo/67-chat)。
 4. 本地 Git 主分支与该仓库远端已经配置。
-5. 用户完成 Supabase 的 GitHub 登录授权，免费个人组织 `67 chat` 已创建。
+5. 用户完成 Supabase 的 GitHub 登录授权，免费个人组织 `67 chat` 和项目 `67 chat` 已创建，区域为 `ap-northeast-2`。
+6. 源码首次提交 `fae4734` 已成功推送到 `main`，GitHub Actions 中的单元测试也已通过。
+7. `supabase/schema.sql` 已在实际 Supabase SQL Editor 成功执行，结果 `Success. No rows returned`。初次执行发现的 UTF-8 字节转义错误已改为 Unicode 转义并修复。
+8. GitHub Pages 已保存为 GitHub Actions 发布来源。
 
 ## 当前待完成
 
-1. Supabase 新项目名称已填 `67 chat`；数据库密码由用户自行填写、区域建议选择新加坡。项目创建、SQL 安装与公开连接配置尚待完成。
-2. 源码尚未推送，Pages 尚未发布，没有可宣称已上线的公开聊天网址。
+1. 将实际项目的公开 URL 与 publishable / anon key 写入 GitHub Actions Variables，并运行部署。
+2. 首次源码推送的 workflow 因 Pages 当时未启用而失败；Pages 现已启用，需要重新运行。
 3. 真实跨设备共享与手机公网访问尚未验收。
 
 **不能把本地源码、网址格式或预览页面介绍成已经上线。**

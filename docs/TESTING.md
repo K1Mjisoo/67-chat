@@ -22,7 +22,7 @@ pnpm run test:e2e
 - `corepack enable pnpm`：启用项目声明的包管理器。
 - `corepack enable pnpm`：启用项目声明的包管理器。
 - `pnpm install`：安装项目依赖；本轮已执行。
-- `pnpm test`：按 [vite.config.ts](../vite.config.ts) 的 `tests/unit` 配置运行 Vitest；本轮 114 项通过。
+- `pnpm test`：按 [vite.config.ts](../vite.config.ts) 的 `tests/unit` 配置运行 Vitest；基础应用与云端适配器的 114 项已通过，另增加数据库源码回归检查。
 - `pnpm run build`：进行 TypeScript 检查并生成 `dist`；本轮通过。
 - `pnpm exec playwright install chromium`：安装 Playwright 所需的 Chromium；完整 Chrome 已下载，headless shell 下载遇到网络错误。
 - `pnpm run test:e2e`：自动先运行生产构建，再运行 [playwright.config.ts](../playwright.config.ts) 中的 E2E；实际验收使用了下方本机 Chrome 配置。
@@ -131,3 +131,9 @@ npm run test:e2e -- --project=mobile-chromium
 - [ ] 核对无横向溢出、焦点可见、弹窗关闭与键盘操作；按目标用户需要增加读屏检查。iPhone 13 Chromium 模拟不是实体手机验收。
 
 验收记录应包含时间、公开 URL、两台独立设备及浏览器版本、网络条件、操作步骤、实际结果和必要的脱敏证据。**本机 demo 测试与跨设备上线验收应分开记录，不能混称为上线验证。**
+
+## 本次部署记录（2026-12-30）
+
+- 实际 Supabase 项目：`67 chat`，项目 URL 为 `https://ztyfkfbtbzjbkpcrqwmk.supabase.co`，区域 `ap-northeast-2`。
+- 数据库脚本初次执行发现 `\x9F` 的 UTF-8 编码错误，已改为 `\u009F` Unicode 转义，重新执行得到 `Success. No rows returned`。
+- GitHub 源码已推送，Pages 来源已设为 GitHub Actions；公开 Variables 配置、首次成功部署与真实双设备验证仍待完成。

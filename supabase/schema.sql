@@ -48,7 +48,7 @@ begin
       name = btrim(name)
       and char_length(name) between 1 and 24
       and name ~ '[^[:space:]]'
-      and name !~ E'[\x01-\x1F\x7F-\x9F]'
+      and name !~ E'[\u0001-\u001F\u007F-\u009F]'
     );
   end if;
 
@@ -60,7 +60,7 @@ begin
     alter table public.rooms add constraint chat67_rooms_description_valid check (
       description = btrim(description)
       and char_length(description) <= 80
-      and description !~ E'[\x01-\x1F\x7F-\x9F]'
+      and description !~ E'[\u0001-\u001F\u007F-\u009F]'
     );
   end if;
 
@@ -91,7 +91,7 @@ begin
       nickname = btrim(nickname)
       and char_length(nickname) between 1 and 18
       and nickname ~ '[^[:space:]]'
-      and nickname !~ E'[\x01-\x1F\x7F-\x9F]'
+      and nickname !~ E'[\u0001-\u001F\u007F-\u009F]'
     );
   end if;
 end
@@ -134,7 +134,7 @@ begin
   if new.nickname = ''
      or new.nickname !~ '[^[:space:]]'
      or char_length(new.nickname) > 18
-     or new.nickname ~ E'[\x01-\x1F\x7F-\x9F]' then
+      or new.nickname ~ E'[\u0001-\u001F\u007F-\u009F]' then
     raise exception using
       errcode = '23514',
       message = '昵称不能为空，最多 18 个字符，且不能包含控制字符。';
@@ -188,9 +188,9 @@ begin
      or new.name = ''
      or new.name !~ '[^[:space:]]'
      or char_length(new.name) > 24
-     or new.name ~ E'[\x01-\x1F\x7F-\x9F]'
+      or new.name ~ E'[\u0001-\u001F\u007F-\u009F]'
      or char_length(new.description) > 80
-     or new.description ~ E'[\x01-\x1F\x7F-\x9F]' then
+      or new.description ~ E'[\u0001-\u001F\u007F-\u009F]' then
     raise exception using
       errcode = '23514',
       message = '房间信息无效，请检查房间标识、名称和简介。';
