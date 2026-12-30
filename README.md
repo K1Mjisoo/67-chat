@@ -6,7 +6,7 @@
 
 项目使用 React 19、TypeScript 与 Vite 构建静态页面，由 GitHub Pages 托管；真正的跨群友实时聊天由 Supabase 数据库与 Realtime 提供，在线人数和成员由 Supabase Presence 同步。不用注册账号，填个昵称进来就能开始 67。
 
-> **已上线：[打开 67 聊天室](https://k1mjisoo.github.io/67-chat/)**。源码在公开仓库 [K1Mjisoo/67-chat](https://github.com/K1Mjisoo/67-chat/)，跨用户消息由 Supabase 实时同步。两个独立浏览器身份的公网收发、历史与在线人数验收已通过，详见 [LIVE-VERIFICATION.md](docs/LIVE-VERIFICATION.md)。
+> **已上线：[打开 67 聊天室](https://k1mjisoo.github.io/67-chat/)**。源码在公开仓库 [K1Mjisoo/67-chat](https://github.com/K1Mjisoo/67-chat/)，跨用户消息由 Supabase 实时同步。
 
 ## 功能
 
