@@ -4,7 +4,7 @@
 
 项目使用 React 19、TypeScript 与 Vite 构建静态页面，可以由 GitHub Pages 托管；真实跨用户聊天由 Supabase 数据库与 Realtime 提供，在线人数与在线成员由 Supabase Presence 同步。访客只需填写昵称，无需注册账号。
 
-> 源码已上传到公开仓库 [K1Mjisoo/67-chat](https://github.com/K1Mjisoo/67-chat)，公开网页已部署到 [67 chat](https://k1mjisoo.github.io/67-chat/)。Supabase 数据库已安装，公开连接变量正在生效，随后进行独立双用户共享验收。最新状态见 [PUBLISH-STATUS.md](docs/PUBLISH-STATUS.md)。
+> **已上线：[打开 67 聊天室](https://k1mjisoo.github.io/67-chat/)**。源码在公开仓库 [K1Mjisoo/67-chat](https://github.com/K1Mjisoo/67-chat/)，真实跨用户消息由 Supabase 同步。两个独立浏览器身份的公网收发、历史与在线人数验收已通过，详见 [LIVE-VERIFICATION.md](docs/LIVE-VERIFICATION.md)。
 
 ## 功能
 
@@ -53,6 +53,16 @@ Vite 使用相对资源路径 `base: './'`，适用于 GitHub Pages 的仓库子
 本项目固定 pnpm 10.12.1（[版本元数据](https://registry.npmjs.org/pnpm/10.12.1)），Supabase JS 最低 2.121.0（[版本元数据](https://registry.npmjs.org/@supabase/supabase-js/latest)），需要 Node.js 22。测试命令与验收范围见 [TESTING.md](docs/TESTING.md)。
 
 本地预览只保留最近 100 条 `67`，不会无界增长。支持 Web Locks 的浏览器串行写入并同步修剪历史；不支持时采用最多 200 个近期不可变记录的回退方式，旧浏览器的高并发保存能力有限制。真实共享消息使用云端数据库，不依赖本机预览记录。
+
+## 当前上线状态
+
+- GitHub Pages 正式地址：<https://k1mjisoo.github.io/67-chat/>。
+- Supabase 数据库、RLS、基础限流、Realtime publication 已实际安装并验证。
+- 两个独立浏览器身份在公开 HTTPS 地址双向收发 `67` 成功，原文未进入上传请求。
+- 历史刷新、真实在线人数 2 → 1，以及手机尺寸公网访问已通过。
+- 118 个单元测试通过，25 个浏览器交互测试通过（3 项按设备范围跳过）。
+- 实体手机、独立物理网络与完整防刷不在本次已验证范围内。专用验收房间「联机验收」保留了固定 `67` 测试消息。
+- GitHub Pages 在部分国内网络可能不稳定，访问者需使用可正常连接 GitHub Pages 的网络。
 
 ## 连接 Supabase
 

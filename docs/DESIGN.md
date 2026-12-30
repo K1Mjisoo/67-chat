@@ -65,4 +65,4 @@
 
 ## 当前交付状态
 
-界面源码、实时传输、数据库脚本、自动发布工作流和测试源码已生成。当前没有实际启动本地项目、运行构建或测试，没有确认 GitHub 登录状态，也没有创建仓库、推送代码或上线。外部发布条件与操作见 [DEPLOY.md](DEPLOY.md) 和 [PUBLISH-STATUS.md](PUBLISH-STATUS.md)。
+项目已实际构建、测试、上传并部署到 [公开聊天室](https://k1mjisoo.github.io/67-chat/)。数据库安装、匿名写入、实时发布、两个独立身份的公网消息同步、历史与在线人数均已验证。桌面与手机尺寸的实际截图位于 `previews/live-desktop.png` 和 `previews/live-mobile.png`。实体手机、独立物理网络及完整防刷尚未验收。详细记录见 [PUBLISH-STATUS.md](PUBLISH-STATUS.md) 和 [LIVE-VERIFICATION.md](LIVE-VERIFICATION.md)。

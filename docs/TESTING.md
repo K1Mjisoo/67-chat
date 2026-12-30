@@ -138,4 +138,29 @@ npm run test:e2e -- --project=mobile-chromium
 - 数据库脚本初次执行发现 `\x9F` 的 UTF-8 编码错误，已改为 `\u009F` Unicode 转义，重新执行得到 `Success. No rows returned`。
 - GitHub 源码已推送，Pages 来源已设为 GitHub Actions，公开网页已成功部署到 `https://k1mjisoo.github.io/67-chat/`，本机代理访问返回 HTTP 200。
 - 固定 `67` 的匿名写入事务成功并回滚，publication 检查返回 `messages`、`rooms` 两行；实际 publishable key 的 REST 读取返回 HTTP 200。
-- 公开连接 Variables 正在进入新构建，独立双用户公网实时同步与实体手机验证仍待完成。
+- 公开连接 Variables 已保存并进入新构建，独立双用户公网实时同步已通过；实体手机与独立物理网络验证未包含在本次结果内。
+
+## 正式上线验收结果
+
+- 118 个单元测试通过，生产构建通过。
+- 25 个桌面 / 手机浏览器交互测试通过，3 项按项目范围跳过，0 失败。
+- 正式公网地址为 <https://k1mjisoo.github.io/67-chat/>，不是 localhost 或本地预览。
+- 两个独立浏览器存储身份访问公开 HTTPS 地址，均显示「云端已连接」，实际在线人数为 2。
+- A 发送后 B 实时收到 67，B 发送后 A 实时收到 67；原文未进入对方 DOM 或上传请求正文。
+- 刷新后历史一致，关闭 B 后 A 的在线人数恢复为 1。
+- 手机视口通过公开网址加载，无横向溢出、发送按钮可见，真实在线人数同步为 2。
+- 完整证据见 [LIVE-VERIFICATION.md](LIVE-VERIFICATION.md)，实际截图见 `previews/live-desktop.png` 与 `previews/live-mobile.png`。
+- 实体手机、独立物理网络与完整防刷尚未验收。专用验收房间「联机验收」保留了固定 67 消息，不代表虚构在线居民。
+
+可重复运行公网验收脚本：
+
+```powershell
+# 已安装 Chrome；可正常访问公网时无需代理。
+node scripts/verify-live.mjs
+
+# 使用本机已配置的代理时：
+$env:LIVE_PROXY = 'http://127.0.0.1:7897'
+node scripts/verify-live.mjs
+```
+
+验收脚本不读取或保存 Supabase 密钥，使用正式网页自带的公开配置与独立浏览器身份。
