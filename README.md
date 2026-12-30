@@ -4,7 +4,7 @@
 
 项目使用 React 19、TypeScript 与 Vite 构建静态页面，可以由 GitHub Pages 托管；真实跨用户聊天由 Supabase 数据库与 Realtime 提供，在线人数与在线成员由 Supabase Presence 同步。访客只需填写昵称，无需注册账号。
 
-> 源码已上传到公开仓库 [K1Mjisoo/67-chat](https://github.com/K1Mjisoo/67-chat)，Supabase 数据库安装成功，GitHub Pages 已启用 Actions 发布。生产构建和浏览器验收已通过，正在配置公开数据库连接与首次部署；**尚未完成真实跨设备验证**。最新进度见 [PUBLISH-STATUS.md](docs/PUBLISH-STATUS.md)。
+> 源码已上传到公开仓库 [K1Mjisoo/67-chat](https://github.com/K1Mjisoo/67-chat)，公开网页已部署到 [67 chat](https://k1mjisoo.github.io/67-chat/)。Supabase 数据库已安装，公开连接变量正在生效，随后进行独立双用户共享验收。最新状态见 [PUBLISH-STATUS.md](docs/PUBLISH-STATUS.md)。
 
 ## 功能
 

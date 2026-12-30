@@ -136,4 +136,6 @@ npm run test:e2e -- --project=mobile-chromium
 
 - 实际 Supabase 项目：`67 chat`，项目 URL 为 `https://ztyfkfbtbzjbkpcrqwmk.supabase.co`，区域 `ap-northeast-2`。
 - 数据库脚本初次执行发现 `\x9F` 的 UTF-8 编码错误，已改为 `\u009F` Unicode 转义，重新执行得到 `Success. No rows returned`。
-- GitHub 源码已推送，Pages 来源已设为 GitHub Actions；公开 Variables 配置、首次成功部署与真实双设备验证仍待完成。
+- GitHub 源码已推送，Pages 来源已设为 GitHub Actions，公开网页已成功部署到 `https://k1mjisoo.github.io/67-chat/`，本机代理访问返回 HTTP 200。
+- 固定 `67` 的匿名写入事务成功并回滚，publication 检查返回 `messages`、`rooms` 两行；实际 publishable key 的 REST 读取返回 HTTP 200。
+- 公开连接 Variables 正在进入新构建，独立双用户公网实时同步与实体手机验证仍待完成。

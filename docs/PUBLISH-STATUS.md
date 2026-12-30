@@ -21,12 +21,15 @@
 6. 源码首次提交 `fae4734` 已成功推送到 `main`，GitHub Actions 中的单元测试也已通过。
 7. `supabase/schema.sql` 已在实际 Supabase SQL Editor 成功执行，结果 `Success. No rows returned`。初次执行发现的 UTF-8 字节转义错误已改为 Unicode 转义并修复。
 8. GitHub Pages 已保存为 GitHub Actions 发布来源。
+9. Pages 工作流已成功部署，公开地址 `https://k1mjisoo.github.io/67-chat/` 通过本机代理实际返回 HTTP 200。
+10. 匿名写入固定 `67` 的事务验收成功并已回滚；实时发布检查返回 `messages`、`rooms` 两行。
+11. 使用正确的 publishable key 请求实际数据库 REST API，返回 HTTP 200；公开连接变量正在保存并触发重新构建。
 
 ## 当前待完成
 
-1. 将实际项目的公开 URL 与 publishable / anon key 写入 GitHub Actions Variables，并运行部署。
-2. 首次源码推送的 workflow 因 Pages 当时未启用而失败；Pages 现已启用，需要重新运行。
-3. 真实跨设备共享与手机公网访问尚未验收。
+1. 等待公开连接变量进入新构建，而不是继续展示未连接数据库的本地预览。
+2. 在公开 HTTPS 地址上验证两个独立匿名浏览器身份的真实收发、历史和在线状态。
+3. 实体手机与独立网络访问尚未验收。
 
 **不能把本地源码、网址格式或预览页面介绍成已经上线。**
 
